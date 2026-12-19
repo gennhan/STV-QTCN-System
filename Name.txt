@@ -1,0 +1,26 @@
+# Cấu hình đa hồ sơ Đơn vị & Bộ phận cho Quy trình Công nghệ (STV-QTCN)
+# Sửa trực tiếp bằng Notepad (lưu UTF-8).
+# - Đổi dòng MAC_DINH để chọn hồ sơ mặc định cho mọi QTCN.
+# - Hoặc nói trực tiếp tên hồ sơ khi giao việc cho Agent (VD: "dùng hồ sơ HVKTQS").
+# - Để thêm đơn vị mới vĩnh viễn: dán thêm 1 khối [TEN_HO_SO] bên dưới.
+# - Đặt 1 file Name.txt riêng trong thư mục dự án nếu muốn ghi đè riêng cho dự án đó.
+
+MAC_DINH = TTCN
+
+[TTCN]
+BIA_DONG_1 = TRUNG TÂM CÔNG NGHỆ
+BIA_DONG_2 = PHÒNG CÔNG NGHỆ
+DON_VI = Trung tâm Công nghệ
+BO_PHAN = PCN
+
+[HVKTQS]
+BIA_DONG_1 = HỌC VIỆN KỸ THUẬT QUÂN SỰ
+BIA_DONG_2 = TRUNG TÂM CÔNG NGHỆ
+DON_VI = Học viện KTQS
+BO_PHAN = TTCN
+
+[Z111]
+BIA_DONG_1 = TỔNG CÔNG TY CÔNG NGHIỆP QUỐC PHÒNG
+BIA_DONG_2 = NHÀ MÁY CƠ KHÍ Z111
+DON_VI = Nhà máy Z111
+BO_PHAN = Phòng Công nghệ

@@ -1,0 +1,58 @@
+family_id: "06_mechanical_assembly"
+name: "Quy trình Công nghệ Lắp ráp Cụm / Sản phẩm (BL -> PLR)"
+evidence_source: "Mau QTCN 1.dwg (Quy trình lắp ráp Thiết bị chống va đâm V4) + Pilot 02.02.01 (Cụm cố định máy tính)"
+applicable_features:
+  - "Cụm cơ khí (BL) gồm các chi tiết tự chế (BVCT) và chi tiết tiêu chuẩn/mua ngoài (TC: bu lông, vòng bi, lò xo, vít...)"
+default_stock:
+  form: "assembly_kit"
+  note: "Đồng bộ toàn bộ chi tiết theo Bảng kê (BK) của cụm lắp"
+agency_defaults:
+  worker_grade: "5/7"
+  cn_inspection: "100%"
+  kcs_inspection: "100%"
+  workplace: "PX Lắp ráp"
+typical_route:
+  - op_no: 1
+    name: "Chuẩn bị và kiểm tra đồng bộ chi tiết, vật tư"
+    op_type: "inspection"
+    form_type: "PLR"
+    machine: "Thước cặp, thước dây"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra đủ số lượng, ký hiệu toàn bộ chi tiết tự chế và chi tiết tiêu chuẩn (TC) theo Bảng kê."
+      - "Vệ sinh sạch dầu bảo quản, ba via, bụi bẩn trên bề mặt lắp ghép."
+    equipment_defaults: ["Thước cặp 1/20", "Khay đựng chi tiết", "Giẻ lau, dung môi vệ sinh"]
+  - op_no: 2
+    name: "Lắp ráp cụm chi tiết"
+    op_type: "assembly"
+    form_type: "PLR"
+    machine: "Bộ dụng cụ lắp ráp"
+    sketch_required: true
+    steps_template:
+      - "Lắp các chi tiết theo đúng thứ tự trên bản vẽ lắp (BL): lắp cụm chi tiết chuyển động/dẫn hướng trước (bạc, trục, lò xo)."
+      - "Lắp cố định các chi tiết kẹp chặt bằng bu lông/vít đúng chủng loại, siết lực đều theo đường chéo."
+      - "Bôi mỡ bôi trơn vào các bề mặt trượt/quay (nếu bản vẽ yêu cầu)."
+    tech_requirements_defaults:
+      - "1. Vệ sinh bán thành phẩm, sản phẩm trước và sau khi lắp ráp."
+      - "2. Lắp ráp đảm bảo đúng theo yêu cầu kỹ thuật của bản vẽ lắp."
+      - "3. Mối ghép bu lông, vít đảm bảo chắc chắn, không lỏng, không trượt ren."
+    equipment_defaults: ["Bộ dụng cụ lắp ráp", "Bộ lục giác", "Cờ lê / Tô vít lực", "Thước cặp 1/20"]
+  - op_no: 3
+    name: "Kiểm tra chức năng và nghiệm thu cụm lắp"
+    op_type: "inspection"
+    form_type: "PLR"
+    machine: "Thước cặp, dưỡng kiểm tra"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra hành trình chuyển động, độ rơ, lực kẹp/nhả và các kích thước lắp ghép tổng của cụm."
+      - "Kiểm tra ngoại quan, đánh dấu vị trí siết ren và nghiệm thu KCS."
+    equipment_defaults: ["Thước cặp 1/20", "Dưỡng kiểm tra"]
+  - op_no: 4
+    name: "Bảo quản, nhập kho"
+    op_type: "packing_storage"
+    form_type: "PLR"
+    machine: "Nilong bọc sản phẩm"
+    sketch_required: false
+    steps_template:
+      - "Bọc nilon chống bụi/xước, dán tem ký hiệu cụm và nhập kho thành phẩm."
+    equipment_defaults: ["Nilong bọc sản phẩm"]

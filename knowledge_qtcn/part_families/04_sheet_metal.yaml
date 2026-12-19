@@ -1,0 +1,65 @@
+family_id: "04_sheet_metal"
+name: "Tấm chấn (Cắt Laser -> Làm sạch bavia -> Chấn gấp CNC -> Tán ốc -> Sơn/Mạ)"
+evidence_source: "Mau QTCN 1.dwg (17 NC Cắt laser, 5 NC Chấn gấp thực tế của cơ quan)"
+applicable_features:
+  - "Chi tiết vỏ hộp, giá đỡ, thanh u, tấm chắn bằng thép tấm CT38/SS400/SUS304 hoặc nhôm tấm"
+default_stock:
+  form: "plate_sheet"
+  nesting_margin_mm: 5.0   # [KN] Lề cắt laser
+agency_defaults:
+  worker_grade: "5/7"
+  cn_inspection: "100%"
+  kcs_inspection: "100%"
+  workplace: "PX Cơ khí"
+typical_route:
+  - op_no: 1
+    name: "Chuẩn bị phôi"
+    op_type: "stock_prep"
+    machine: "Thước cặp, thước dây"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra mác vật liệu, chiều dày tấm, độ phẳng bề mặt phôi tấm."
+    equipment_defaults: ["Thước cặp, thước dây"]
+  - op_no: 2
+    name: "Cắt laser"
+    op_type: "laser_cutting"
+    machine: "Máy cắt laser"
+    sketch_required: true
+    steps_template:
+      - "Nạp file khai triển DXF 1:1 lên máy cắt laser, chọn chế độ cắt phù hợp vật liệu và chiều dày."
+      - "Cắt biên dạng bao và toàn bộ lỗ trên tấm, kiểm tra kích thước tờ cắt đầu tiên."
+    equipment_defaults: ["Máy cắt laser", "Thước cặp 1/20"]
+  - op_no: 3
+    name: "Làm sạch bavia"
+    op_type: "deburring"
+    machine: "Máy mài cầm tay"
+    sketch_required: false
+    steps_template:
+      - "Tẩy sạch xỉ cắt laser và ba via trên toàn bộ mép cắt và miệng lỗ."
+    equipment_defaults: ["Máy mài cầm tay", "Dụng cụ nguội"]
+  - op_no: 4
+    name: "Chấn gấp"
+    op_type: "bending"
+    machine: "Máy chấn gấp"
+    sketch_required: true
+    condition: "Khi chi tiết có góc chấn / uốn"
+    steps_template:
+      - "Lắp dao chấn và cối V phù hợp chiều dày tấm, cài đặt góc chấn và cữ sau."
+      - "Chấn theo đúng trình tự từ trong ra ngoài, kiểm tra góc chấn và kích thước cạnh sau chấn."
+    equipment_defaults: ["Máy chấn gấp", "Thước đo góc", "Thước cặp 1/20"]
+  - op_no: 5
+    name: "Kiểm tra sản phẩm"
+    op_type: "inspection"
+    machine: "Thước cặp, thước dây"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra kích thước bao, góc chấn, vị trí lỗ và ngoại quan bề mặt."
+    equipment_defaults: ["Thước cặp, thước dây", "Thước đo góc"]
+  - op_no: 6
+    name: "Bảo quản, nhập kho"
+    op_type: "packing_storage"
+    machine: "Nilong bọc sản phẩm"
+    sketch_required: false
+    steps_template:
+      - "Bọc nilon bảo vệ, dán nhãn ký hiệu và nhập kho."
+    equipment_defaults: ["Nilong bọc sản phẩm"]

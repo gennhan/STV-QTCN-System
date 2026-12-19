@@ -1,0 +1,73 @@
+family_id: "03_frame_welded_housing"
+name: "Khung / Hộp / Kết cấu hàn (Cắt phôi -> Hàn TIG/MIG -> Làm sạch mối hàn -> Sơn -> Lắp)"
+evidence_source: "Mau QTCN 1.dwg (Mô đun chống va đâm 19.TBCVĐ-V04.01.00 - quy trình thật của cơ quan)"
+applicable_features:
+  - "Cụm kết cấu hàn từ thép hộp, thép tấm, thép hình CT38/SS400/SUS304"
+default_stock:
+  form: "welded_blank"
+  note: "Tập hợp các chi tiết bán thành phẩm đã cắt laser / chấn gấp theo bảng kê cụm hàn"
+agency_defaults:
+  worker_grade: "5/7"
+  cn_inspection: "100%"
+  kcs_inspection: "100%"
+  workplace: "PX Cơ khí"
+typical_route:
+  - op_no: 1
+    name: "Kiểm tra chi tiết, bán thành phẩm"
+    op_type: "inspection"
+    machine: "Thước cặp, thước dây"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra số lượng, chủng loại, kích thước toàn bộ chi tiết bán thành phẩm trước khi gá hàn."
+    equipment_defaults: ["Thước cặp, thước dây"]
+  - op_no: 2
+    name: "Vệ sinh chi tiết, bán thành phẩm"
+    op_type: "deburring"
+    machine: "Máy mài cầm tay"
+    sketch_required: false
+    steps_template:
+      - "Mài sạch gỉ sét, dầu mỡ, sơn cũ và ba via tại các vị trí mép hàn."
+    equipment_defaults: ["Máy mài cầm tay", "Bàn chải sắt"]
+  - op_no: 3
+    name: "Hàn"
+    op_type: "welding"
+    machine: "Máy hàn TIG"
+    sketch_required: true
+    fixture_symbols: ["STV_GA_PHIEN_TY", "STV_GA_LUC_KEP_W"]
+    steps_template:
+      - "Gá định vị các chi tiết trên đồ gá hàn, kiểm tra độ vuông góc, đường chéo và khe hở mép hàn."
+      - "Hàn đính cố định, kiểm tra lại biến dạng, tiến hành hàn chính đảm bảo ngấu đều, không rỗ khí."
+    equipment_defaults: ["Máy hàn TIG", "Đồ gá hàn", "Ke vuông, thước dây", "Mặt nạ hàn"]
+  - op_no: 4
+    name: "Vệ sinh, đánh bóng mối hàn"
+    op_type: "deburring"
+    machine: "Máy mài cầm tay"
+    sketch_required: false
+    steps_template:
+      - "Mài phẳng các mối hàn yêu cầu thẩm mỹ, đánh sạch xỉ hàn và ba via."
+    equipment_defaults: ["Máy mài cầm tay", "Đá mài, nhám xếp"]
+  - op_no: 5
+    name: "Sơn tĩnh điện (hoặc xử lý bề mặt)"
+    op_type: "surface_treatment"
+    machine: "Dây chuyền sơn tĩnh điện"
+    sketch_required: false
+    condition: "Áp dụng với thép các bon CT38/SS400 theo YCKT bản vẽ"
+    steps_template:
+      - "Tẩy dầu, phốt phát hóa, phun sơn tĩnh điện và sấy khô đạt màu sắc, độ bám dính theo YCKT."
+    equipment_defaults: ["Dây chuyền sơn tĩnh điện"]
+  - op_no: 6
+    name: "Kiểm tra sản phẩm"
+    op_type: "inspection"
+    machine: "Thước cặp, thước dây"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra kích thước bao, độ vuông góc, chất lượng mối hàn và lớp sơn phủ."
+    equipment_defaults: ["Thước cặp, thước dây", "Ke vuông"]
+  - op_no: 7
+    name: "Bảo quản, nhập kho"
+    op_type: "packing_storage"
+    machine: "Nilong bọc sản phẩm"
+    sketch_required: false
+    steps_template:
+      - "Bọc nilon bảo vệ tránh trầy xước lớp sơn, dán nhãn và nhập kho."
+    equipment_defaults: ["Nilong bọc sản phẩm"]

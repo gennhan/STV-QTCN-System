@@ -1,0 +1,83 @@
+family_id: "01_shaft_bushing_turning"
+name: "Trục / Bạc / Chi tiết tròn xoay (Tiện, Phay rãnh, Mài)"
+evidence_source: "Mau QTCN 1.dwg (58 PTT, 382 PNC) + Pilot 02.02.01 (Trục chính, Nắp chặn, Trụ ngoài)"
+applicable_features:
+  - "Chi tiết dạng trục bậc, bạc lót, nắp chặn, trụ tròn xoay có mặt trụ ngoài/lỗ đồng tâm"
+  - "Có thể có ren ngoài/trong, rãnh thoát dao, vát mép, lỗ ngang hoặc mặt vát phay"
+default_stock:
+  form: "round_bar"
+  diameter_allowance_mm: 4.0   # [KN] +3..5 mm tùy đường kính phôi chuẩn
+  length_allowance_mm: 5.0     # [KN] +2.5 mm mỗi đầu (khỏa mặt + cắt đứt)
+agency_defaults:
+  worker_grade: "5/7"
+  cn_inspection: "100%"
+  kcs_inspection: "100%"
+  workplace: "PX Cơ khí"
+typical_route:
+  - op_no: 1
+    name: "Chuẩn bị phôi"
+    op_type: "stock_prep"
+    machine: "Máy cưa vòng"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra mác vật liệu, chất lượng bề mặt phôi thép/nhôm tròn."
+      - "Cắt phôi đúng chiều dài L_phôi theo định mức, làm sạch ba via đầu cắt."
+    equipment_defaults: ["Máy cưa vòng", "Thước cặp 0-150/0,02", "Thước dây"]
+  - op_no: 2
+    name: "Tiện khỏa mặt, tiện thô và tinh trụ ngoài (đầu 1)"
+    op_type: "turning"
+    machine: "Máy tiện"
+    sketch_required: true
+    fixture_symbols: ["STV_GA_MAM_CAP_3_CHAU", "STV_GA_LUC_KEP_W", "STV_DAO_TIEN_MAT_DAU", "STV_GA_CHAY_DAO_S", "STV_GA_QUAY_TRUC_CHINH_N"]
+    steps_template:
+      - "Gá kẹp phôi trên mâm cặp 3 chấu tự định tâm (khử 4 bậc tự do), rà đồng tâm <= 0,05 mm."
+      - "Tiện khỏa mặt đầu làm chuẩn dài."
+      - "Tiện thô, bán tinh và tinh các bậc trụ ngoài, vát mép (khoan/tiện lỗ nếu là bạc)."
+    equipment_defaults: ["Máy tiện", "Mâm cặp 3 chấu", "Dao tiện mặt đầu", "Dao tiện ngoài", "Thước cặp 1/20", "Panme ngoài 0-25"]
+  - op_no: 3
+    name: "Trở đầu tiện khỏa mặt, tiện tinh trụ/ren còn lại (đầu 2)"
+    op_type: "turning"
+    machine: "Máy tiện"
+    sketch_required: true
+    condition: "Khi chi tiết có gia công hai đầu hoặc cần đảm bảo tổng chiều dài"
+    fixture_symbols: ["STV_GA_MAM_CAP_3_CHAU", "STV_GA_LUC_KEP_W", "STV_DAO_TIEN_MAT_DAU", "STV_GA_CHAY_DAO_S"]
+    steps_template:
+      - "Trở đầu kẹp vào trụ tinh đã gia công (lót đồng mềm bảo vệ bề mặt), rà đồng tâm <= 0,03 mm."
+      - "Tiện khỏa mặt đầu đạt tổng chiều dài bản vẽ."
+      - "Tiện các bậc còn lại, cắt rãnh, tiện ren (nếu có), vát mép."
+    equipment_defaults: ["Máy tiện", "Mâm cặp 3 chấu", "Dao tiện ngoài", "Dao tiện rãnh/ren", "Thước cặp 1/20", "Dưỡng ren"]
+  - op_no: 4
+    name: "Phay mặt phẳng / khoan lỗ ngang (tùy chọn)"
+    op_type: "milling"
+    machine: "Máy phay CNC"
+    sketch_required: true
+    condition: "Chỉ áp dụng nếu chi tiết có rãnh then, tai kẹp hoặc lỗ lệch tâm (vd: Trụ ngoài 02.02.01)"
+    fixture_symbols: ["STV_GA_KHOI_V", "STV_GA_LUC_KEP_W", "STV_DAO_PHAY_NGON"]
+    steps_template:
+      - "Gá định vị chi tiết trên khối V / ê tô máy phay CNC, kẹp chặt đủ lực."
+      - "Phay biên dạng ngoài/rãnh, khoan-taro lỗ theo tọa độ bản vẽ."
+    equipment_defaults: ["Máy phay CNC", "Ê tô chính xác / Khối V", "Dao phay ngón hợp kim", "Mũi khoan", "Thước cặp 1/20"]
+  - op_no: 5
+    name: "Làm sạch bavia"
+    op_type: "deburring"
+    machine: "Dụng cụ nguội"
+    sketch_required: false
+    steps_template:
+      - "Tẩy sạch ba via toàn bộ cạnh sắc, miệng lỗ, chân ren; vệ sinh dầu mỡ."
+    equipment_defaults: ["Dụng cụ nguội", "Dũa mịn, giấy nhám", "Súng hơi xịt"]
+  - op_no: 6
+    name: "Kiểm tra sản phẩm"
+    op_type: "inspection"
+    machine: "Thước cặp"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra 100% kích thước đường kính, chiều dài, độ nhám, ren và ngoại quan theo BVCT."
+    equipment_defaults: ["Thước cặp 1/20", "Panme ngoài", "Dưỡng kiểm ren"]
+  - op_no: 7
+    name: "Bảo quản, nhập kho"
+    op_type: "packing_storage"
+    machine: "Nilong bọc sản phẩm"
+    sketch_required: false
+    steps_template:
+      - "Bôi dầu chống gỉ (với thép các bon), bọc nilon bảo vệ bề mặt, dán nhãn ký hiệu và nhập kho."
+    equipment_defaults: ["Nilong bọc sản phẩm", "Dầu chống gỉ"]

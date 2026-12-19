@@ -1,0 +1,40 @@
+schema: "stv.cutting_data/1.0"
+note: "Bang tra che do cat [KN] khoi dau cho capp_engine (Chuyen sang known khi ky su co quan xac nhan/chuan hoa theo dao thuc te)."
+evidence_level: "inferred"
+materials:
+  carbon_steel:
+    aliases: ["Thép C45", "Thép CT38", "Thép SS400", "C45", "CT38", "CT3", "S45C", "SS400"]
+    density_g_cm3: 7.85
+    turning_rough:  {vc_m_min: 90,  f_mm_rev: 0.25, ap_mm: 2.0}
+    turning_finish: {vc_m_min: 130, f_mm_rev: 0.10, ap_mm: 0.4}
+    milling_rough:  {vc_m_min: 80,  fz_mm_tooth: 0.08, ap_mm: 2.0}
+    milling_finish: {vc_m_min: 110, fz_mm_tooth: 0.04, ap_mm: 0.3}
+    drilling_hss:   {vc_m_min: 22,  f_mm_rev: 0.12}
+  stainless_steel:
+    aliases: ["SUS 304", "SUS304", "Inox 304", "304", "SUS 316"]
+    density_g_cm3: 7.93
+    turning_rough:  {vc_m_min: 60,  f_mm_rev: 0.18, ap_mm: 1.5}
+    turning_finish: {vc_m_min: 85,  f_mm_rev: 0.08, ap_mm: 0.3}
+    milling_rough:  {vc_m_min: 50,  fz_mm_tooth: 0.05, ap_mm: 1.2}
+    milling_finish: {vc_m_min: 70,  fz_mm_tooth: 0.03, ap_mm: 0.25}
+    drilling_hss:   {vc_m_min: 12,  f_mm_rev: 0.08}
+  aluminum:
+    aliases: ["Nhôm 6061", "Al 6061", "6061", "Nhôm 6061-T6", "A6061", "Nhôm 5052"]
+    density_g_cm3: 2.70
+    turning_rough:  {vc_m_min: 200, f_mm_rev: 0.25, ap_mm: 2.5}
+    turning_finish: {vc_m_min: 280, f_mm_rev: 0.10, ap_mm: 0.4}
+    milling_rough:  {vc_m_min: 220, fz_mm_tooth: 0.10, ap_mm: 3.0}
+    milling_finish: {vc_m_min: 300, fz_mm_tooth: 0.05, ap_mm: 0.4}
+    drilling_hss:   {vc_m_min: 55,  f_mm_rev: 0.18}
+  polymer_pom:
+    aliases: ["POM", "Nhựa POM", "Delrin", "Acetal", "Nylon", "PA6"]
+    density_g_cm3: 1.41
+    turning_rough:  {vc_m_min: 180, f_mm_rev: 0.20, ap_mm: 2.0}
+    turning_finish: {vc_m_min: 240, f_mm_rev: 0.08, ap_mm: 0.4}
+    milling_rough:  {vc_m_min: 200, fz_mm_tooth: 0.08, ap_mm: 2.5}
+    milling_finish: {vc_m_min: 250, fz_mm_tooth: 0.04, ap_mm: 0.4}
+    drilling_hss:   {vc_m_min: 50,  f_mm_rev: 0.15}
+  elastomer_rubber:
+    aliases: ["Cao su", "Cao su H0 - 68 - 1NTA", "Rubber", "NBR", "EPDM"]
+    density_g_cm3: 1.25
+    note: "Gia cong cat/dap tam hoac ep luu hoa, khong ap dung cong thuc tien/phay kim loai."

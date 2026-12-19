@@ -1,0 +1,310 @@
+{
+  "schema": "stv.khung_qtcn/1.0",
+  "source": {
+    "file": "templates_cad/raw_samples/Mau QTCN 1.dwg",
+    "sha256": "056ce2a8112b69441fe784422b15b926afda34f3624cd21793daa6be01ca2d4d",
+    "blocks_analyzed": [
+      "Khung QT chung",
+      "Khung ten QT",
+      "Khung tien trinh",
+      "Khung Nguyen cong",
+      "Khung to bia"
+    ],
+    "notes": "Toa do da chuan hoa ve goc (0, 0) = goc duoi-trai to giay A4 ngang (297 x 210 mm), le trai 20 mm, tren/duoi/phai 5 mm, long trong 272 x 200 mm."
+  },
+  "sheet": {
+    "paper": "A4",
+    "orientation": "landscape",
+    "width": 297.0,
+    "height": 210.0,
+    "margins": {
+      "left": 20.0,
+      "right": 5.0,
+      "top": 5.0,
+      "bottom": 5.0
+    },
+    "inner_box": [20.0, 5.0, 292.0, 205.0],
+    "inner_width": 272.0,
+    "inner_height": 200.0,
+    "line_group": "0.5",
+    "extra_layers": [
+      {
+        "name": "Be mat gia cong",
+        "color": 1,
+        "linetype": "Continuous",
+        "net": "custom",
+        "lineweight": 70,
+        "in": true
+      },
+      {
+        "name": "Ky hieu ga dat",
+        "color": 5,
+        "linetype": "Continuous",
+        "net": "manh",
+        "in": true
+      }
+    ]
+  },
+  "agency_defaults": {
+    "don_vi": "Trung tâm Công nghệ",
+    "bo_phan": "PCN",
+    "don_vi_bia_dong_1": "TRUNG TÂM CÔNG NGHỆ",
+    "don_vi_bia_dong_2": "PHÒNG CÔNG NGHỆ",
+    "bac_tho_mac_dinh": "5/7",
+    "cn_kiem_mac_dinh": "100%",
+    "kcs_kiem_mac_dinh": "100%",
+    "nguoi_ky_mac_dinh": {
+      "cnnv": "Trương. Q. Hùng",
+      "an_toan": "Nguyễn.T.Nguyên",
+      "kiem_tra": "Trần.T.H.Anh",
+      "cong_nghe": "Trương K. Nghĩa"
+    },
+    "ngay_ky_mac_dinh": "12/2026",
+    "yeu_cau_an_toan_mac_dinh": [
+      "1. Phải thực hiện đầy đủ các yêu cầu về an toàn và vệ sinh lao động theo quy định.",
+      "2. Ngoài người phụ trách được giao vận hành thiết bị, không ai được khởi động điều khiển máy.",
+      "3. Đảm bảo hệ thống điện an toàn.",
+      "4. Thực hiện đầy đủ các biện pháp phòng cháy chữa cháy.",
+      "5. Mọi người vào làm việc phải mang đầy đủ trang bị phòng hộ, bảo hộ lao động theo quy định.",
+      "6. Sau mỗi buổi làm việc phải quét dọn sạch sẽ, tắt điện ở các thiết bị và ở cầu dao tổng."
+    ],
+    "quy_dinh_chung_ky_thuat": [
+      "1. Những công nhân được giao nhiệm vụ {nhiem_vu} {ten_doi_tuong} phải được học tập huấn luyện về quy định an toàn, được cơ quan kỹ thuật an toàn kiểm tra đạt yêu cầu mới được bố trí vào làm việc.",
+      "2. Trong quá trình gia công cần tuân thủ chặt chẽ các quy định trong bản vẽ thiết kế và bản vẽ công nghệ để bảo đảm độ chính xác của sản phẩm;",
+      "3. Trong quá trình chế tạo chi tiết phải có cán bộ trực thường xuyên giám sát việc chấp hành quy trình công nghệ và quy định an toàn trên các chặng công nghệ."
+    ]
+  },
+  "header": {
+    "source_block": "Khung QT chung",
+    "bbox": [20.0, 188.0, 292.0, 205.0],
+    "y_lines": [188.0, 196.5, 205.0],
+    "x_lines": [20.0, 70.0, 153.0, 222.67, 273.0, 292.0],
+    "col_widths": [50.0, 83.0, 69.67, 50.33, 19.0],
+    "row_heights": [8.5, 8.5],
+    "merged_cells": [
+      {
+        "name": "tieu_de_to",
+        "bbox": [70.0, 188.0, 153.0, 205.0],
+        "note": "Cot 2 gop 2 hang giua de ghi ten phieu / ten nguyen cong"
+      }
+    ],
+    "static_labels": [
+      {"key": "lbl_don_vi", "text": "Đơn vị: Trung tâm Công nghệ", "x": 21.5, "y": 200.75, "height": 2.6, "align": "trai_giua"},
+      {"key": "lbl_bo_phan", "text": "Bộ phận: PCN", "x": 21.5, "y": 192.25, "height": 2.6, "align": "trai_giua"},
+      {"key": "lbl_ky_hieu_ct", "text": "Ký hiệu chi tiết:", "x": 154.2, "y": 194.2, "height": 2.2, "align": "trai_giua"},
+      {"key": "lbl_vat_lieu", "text": "Vật liệu:", "x": 223.8, "y": 202.8, "height": 2.2, "align": "trai_giua"},
+      {"key": "lbl_ky_hieu_sp", "text": "Ký hiệu SP:", "x": 223.8, "y": 194.2, "height": 2.2, "align": "trai_giua"}
+    ],
+    "fields": {
+      "tieu_de": {"bbox": [71.0, 188.5, 152.0, 204.5], "center": [111.5, 196.5], "height": 3.0, "align": "giua"},
+      "ten_chi_tiet": {"bbox": [154.2, 196.8, 221.8, 204.5], "point": [154.2, 200.75], "height": 2.5, "align": "trai_giua", "prefix": "Tên cụm, nhóm, chi tiết: "},
+      "ky_hieu_chi_tiet": {"bbox": [154.2, 188.5, 221.8, 192.5], "point": [154.2, 190.4], "height": 2.6, "align": "trai_giua"},
+      "vat_lieu": {"bbox": [223.8, 197.0, 272.2, 201.2], "point": [223.8, 199.1], "height": 2.4, "align": "trai_giua"},
+      "ky_hieu_sp": {"bbox": [223.8, 188.5, 272.2, 192.5], "point": [223.8, 190.4], "height": 2.5, "align": "trai_giua"},
+      "so_to": {"bbox": [273.8, 196.8, 291.5, 204.5], "point": [274.0, 200.75], "height": 2.5, "align": "trai_giua", "prefix": "Số tờ: "},
+      "to_so": {"bbox": [273.8, 188.5, 291.5, 196.2], "point": [274.0, 192.25], "height": 2.5, "align": "trai_giua", "prefix": "Tờ số: "}
+    }
+  },
+  "footer": {
+    "source_block": "Khung ten QT",
+    "bbox": [20.0, 5.0, 292.0, 30.0],
+    "y_lines": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0],
+    "x_lines": [20.0, 32.5, 45.0, 85.0, 125.0, 147.0, 169.0, 209.0, 254.86, 278.96, 292.0],
+    "col_widths": [12.5, 12.5, 40.0, 40.0, 22.0, 22.0, 40.0, 45.86, 24.10, 13.04],
+    "row_height": 5.0,
+    "bottom_headers": [
+      {"text": "S.đ", "x": 26.25, "y": 7.5},
+      {"text": "S.lg", "x": 38.75, "y": 7.5},
+      {"text": "Nội dung sửa đổi", "x": 65.0, "y": 7.5},
+      {"text": "Họ và tên", "x": 105.0, "y": 7.5},
+      {"text": "Chữ ký", "x": 136.0, "y": 7.5},
+      {"text": "Ngày", "x": 158.0, "y": 7.5},
+      {"text": "Chịu trách nhiệm", "x": 189.0, "y": 7.5},
+      {"text": "Họ và tên", "x": 231.93, "y": 7.5},
+      {"text": "Chữ ký", "x": 266.91, "y": 7.5},
+      {"text": "Ngày", "x": 285.48, "y": 7.5}
+    ],
+    "approval_rows": [
+      {"role_key": "cnnv", "label": "C.N.N.V", "y_center": 27.5},
+      {"role_key": "an_toan", "label": "An toàn", "y_center": 22.5},
+      {"role_key": "kiem_tra", "label": "Kiểm tra", "y_center": 17.5},
+      {"role_key": "cong_nghe", "label": "Công nghệ", "y_center": 12.5}
+    ],
+    "approval_cols": {
+      "role_x": 170.5,
+      "name_x": 210.5,
+      "sign_x": 266.91,
+      "date_x": 285.48
+    }
+  },
+  "forms": {
+    "BIA": {
+      "name": "Trang bìa Quy trình công nghệ",
+      "source_block": "Khung to bia",
+      "uses_header_footer": false,
+      "inner_box": [20.0, 5.0, 292.0, 205.0],
+      "fields": {
+        "don_vi_line_1": {"center": [156.0, 194.0], "height": 4.8, "align": "giua"},
+        "don_vi_line_2": {"center": [156.0, 186.5], "height": 4.8, "align": "giua"},
+        "divider_line": {"start": [132.0, 181.0], "end": [180.0, 181.0]},
+        "tieu_de_chinh": {"center": [156.0, 132.0], "height": 7.2, "align": "giua"},
+        "ten_doi_tuong": {"center": [156.0, 112.0], "height": 6.5, "align": "giua"},
+        "ky_hieu": {"center": [156.0, 94.0], "height": 5.2, "align": "giua"},
+        "so_to": {"center": [156.0, 81.0], "height": 4.5, "align": "giua"},
+        "nam": {"center": [156.0, 15.0], "height": 4.5, "align": "giua"}
+      }
+    },
+    "BVCN": {
+      "name": "Bản vẽ công nghệ",
+      "source_block": "Khung QT chung",
+      "uses_header_footer": true,
+      "body_box": [20.0, 30.0, 292.0, 188.0],
+      "drawing_zone": [24.0, 54.0, 288.0, 184.0],
+      "drawing_zone_with_bom": [24.0, 54.0, 198.0, 184.0],
+      "bom_zone": [202.0, 34.0, 289.0, 146.0],
+      "notes_zone": [24.0, 32.0, 288.0, 51.0],
+      "notes_zone_with_bom": [24.0, 32.0, 198.0, 51.0],
+      "default_header_title": "BẢN VẼ CÔNG NGHỆ\n(HOẶC BẢN VẼ TỔNG LẮP, BẢN VẼ SỬA CHỮA)",
+      "default_part_notes": [
+        "1. Làm cùn các cạnh sắc;",
+        "2. Dung sai các kích thước còn lại cấp 12 theo TCVN 2263-1:2007-mK."
+      ],
+      "default_assembly_notes": [
+        "1. Các chi tiết, cụm chi tiết lắp ghép đúng vị trí theo bảng kê bản vẽ lắp;",
+        "2. Các mối ghép ren, bu lông vặn chặt đều, đảm bảo chắc chắn, không lỏng;",
+        "3. Kiểm tra đầy đủ kích thước bao và chức năng làm việc sau khi lắp ráp."
+      ]
+    },
+    "QDC": {
+      "name": "Quy định chung về kỹ thuật và an toàn",
+      "uses_header_footer": true,
+      "body_box": [20.0, 30.0, 292.0, 188.0],
+      "section_title": {
+        "y0": 180.0,
+        "y1": 188.0,
+        "text": "QUY ĐỊNH CHUNG VỀ KỸ THUẬT VÀ AN TOÀN",
+        "center": [156.0, 184.0],
+        "height": 3.2
+      },
+      "text_box": [24.0, 34.0, 288.0, 176.0]
+    },
+    "SDQT": {
+      "name": "Sơ đồ Quá trình Công nghệ",
+      "uses_header_footer": true,
+      "body_box": [20.0, 30.0, 292.0, 188.0],
+      "diagram_zone": [26.0, 38.0, 286.0, 180.0],
+      "box_width": 62.0,
+      "box_height": 22.0,
+      "gap_x": 16.0,
+      "gap_y": 15.0,
+      "max_cols": 3
+    },
+    "PTT": {
+      "name": "Phiếu Tiến trình Công nghệ",
+      "source_block": "Khung tien trinh",
+      "uses_header_footer": true,
+      "body_box": [20.0, 30.0, 292.0, 188.0],
+      "header_y_top": 188.0,
+      "header_y_mid": 178.5,
+      "header_y_bot": 170.42,
+      "columns": [
+        {"key": "stt", "title": "Số TT", "x0": 20.0, "x1": 28.0, "width": 8.0, "align": "giua", "header_span": 2},
+        {"key": "ten_nguyen_cong", "title": "TÊN NGUYÊN CÔNG", "x0": 28.0, "x1": 125.0, "width": 97.0, "align": "trai_giua", "header_span": 2},
+        {"key": "to_so", "title": "Tờ số", "x0": 125.0, "x1": 138.81, "width": 13.81, "align": "giua", "header_span": 2},
+        {"key": "thiet_bi_ten", "title": "Tên", "group": "Thiết bị, trang bị công nghệ", "x0": 138.81, "x1": 209.0, "width": 70.19, "align": "trai_giua", "header_span": 1},
+        {"key": "thiet_bi_ky_hieu", "title": "Ký hiệu", "group": "Thiết bị, trang bị công nghệ", "x0": 209.0, "x1": 249.0, "width": 40.0, "align": "trai_giua", "header_span": 1},
+        {"key": "bac_tho", "title": "Bậc thợ", "x0": 249.0, "x1": 261.0, "width": 12.0, "align": "giua", "header_span": 2},
+        {"key": "dinh_muc", "title": "Định mức", "x0": 261.0, "x1": 273.0, "width": 12.0, "align": "giua", "header_span": 2},
+        {"key": "noi_thuc_hien", "title": "Nơi thực hiện", "x0": 273.0, "x1": 292.0, "width": 19.0, "align": "giua", "header_span": 2}
+      ],
+      "row_y_lines": [
+        170.42, 164.42, 158.42, 152.42, 146.42, 140.42, 134.42, 128.42,
+        122.42, 116.42, 110.42, 104.42, 98.42, 92.42, 86.42, 80.42,
+        74.42, 68.42, 62.42, 56.42, 50.42, 45.0, 39.58, 34.16, 30.0
+      ],
+      "max_rows_per_page": 23,
+      "data_text_height": 3.0,
+      "header_text_height": 2.9
+    },
+    "PNC": {
+      "name": "Phiếu Nguyên công",
+      "source_block": "Khung Nguyen cong",
+      "uses_header_footer": true,
+      "body_box": [20.0, 30.0, 292.0, 188.0],
+      "split_x": 156.5,
+      "left_panel": {
+        "bbox": [20.0, 30.0, 156.5, 188.0],
+        "params_strip": {
+          "y0": 180.0,
+          "y1": 188.0,
+          "cells": [
+            {"key": "bac_tho", "prefix": "Bậc thợ: ", "x0": 20.0, "x1": 43.39},
+            {"key": "dinh_muc", "prefix": "ĐM: ", "x0": 43.39, "x1": 73.0},
+            {"key": "ty_le_hong", "prefix": "TL hỏng: ", "x0": 73.0, "x1": 100.3},
+            {"key": "cn_kiem", "prefix": "CN kiểm: ", "x0": 100.3, "x1": 127.6},
+            {"key": "kcs_kiem", "prefix": "KCS kiểm: ", "x0": 127.6, "x1": 156.5}
+          ]
+        },
+        "section_title": {
+          "y0": 172.0,
+          "y1": 180.0,
+          "text": "HÌNH VẼ, NỘI DUNG CÔNG VIỆC",
+          "center": [88.25, 176.0],
+          "height": 3.0
+        },
+        "content_box": [20.0, 30.0, 156.5, 172.0],
+        "sketch_zone": [22.0, 74.0, 154.5, 166.0],
+        "sketch_title_pos": [88.25, 168.5],
+        "steps_zone": [22.0, 32.0, 154.5, 72.0]
+      },
+      "right_panel": {
+        "bbox": [156.5, 30.0, 292.0, 188.0],
+        "section_title": {
+          "y0": 180.0,
+          "y1": 188.0,
+          "text": "YÊU CẦU KỸ THUẬT VÀ AN TOÀN",
+          "center": [224.25, 184.0],
+          "height": 3.0
+        },
+        "tech_req_zone": [158.0, 146.0, 290.5, 178.5],
+        "safety_req_zone": [158.0, 91.5, 290.5, 145.0],
+        "resources_table": {
+          "bbox": [156.5, 30.0, 292.0, 90.0],
+          "y_lines": [30.0, 36.0, 42.0, 48.0, 54.0, 60.0, 66.0, 72.0, 78.0, 84.0, 90.0],
+          "max_rows_per_page": 8,
+          "row_height": 6.0,
+          "material_group": {
+            "title": "Nguyên, vật liệu",
+            "x0": 156.5,
+            "x1": 224.25,
+            "columns": [
+              {"key": "ten", "title": "Tên", "x0": 156.5, "x1": 179.95, "align": "trai_giua"},
+              {"key": "ky_hieu", "title": "Ký hiệu", "x0": 179.95, "x1": 209.0, "align": "trai_giua"},
+              {"key": "so_luong", "title": "S.lg", "x0": 209.0, "x1": 224.25, "align": "giua"}
+            ]
+          },
+          "equipment_group": {
+            "title": "Thiết bị, trang bị công nghệ",
+            "x0": 224.25,
+            "x1": 292.0,
+            "columns": [
+              {"key": "ten", "title": "Tên", "x0": 224.25, "x1": 254.86, "align": "trai_giua"},
+              {"key": "ky_hieu", "title": "Ký hiệu", "x0": 254.86, "x1": 278.96, "align": "trai_giua"},
+              {"key": "so_luong", "title": "S.lg", "x0": 278.96, "x1": 292.0, "align": "giua"}
+            ]
+          }
+        }
+      }
+    },
+    "PLR": {
+      "name": "Phiếu Công nghệ Lắp ráp",
+      "inherits": "PNC",
+      "notes": "Co quan dung cung khung Khung QT chung + Khung ten QT + Khung Nguyen cong cho quy trinh lap rap; cot Nguyen vat lieu liet ke chi tiet/vat tu lap rap, cot Thiet bi liet ke do ga/dung cu lap va kiem tra.",
+      "default_tech_requirements": [
+        "1. Vệ sinh sạch sẽ chi tiết, bán thành phẩm trước và sau khi lắp ráp.",
+        "2. Lắp ráp đúng vị trí, đảm bảo yêu cầu kỹ thuật của bản vẽ lắp.",
+        "3. Mối ghép bu lông, vít đảm bảo chắc chắn, không lỏng, không trượt ren."
+      ]
+    }
+  }
+}

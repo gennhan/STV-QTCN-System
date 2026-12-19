@@ -1,0 +1,28 @@
+# Local configs & machine-specific paths/secrets
+config/*.local.json
+.agents/skills/autocad-stv/config/site.local.json
+.agents/skills/autocad-stv/outputs/
+
+# Customer/project CAD data, generated booklets & build artifacts
+workspace/
+dist/
+templates_cad/raw_samples/*.dwg
+templates_cad/raw_samples/*.dxf
+templates_cad/raw_samples/*.pdf
+templates_cad/raw_samples/*.bak
+templates_cad/dwt_generated/analysis/
+templates_cad/dwt_generated/samples_verified/
+templates_cad/blocks_fixture/STV_Fixture_Library.*
+
+# Keep production CAD templates required by the engine!
+!templates_cad/dwt_generated/khung_qtcn.json
+!templates_cad/dwt_generated/STV_QTCN_Base.dxf
+!templates_cad/blocks_fixture/fixture_blocks.json
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+*.bak
+*.log

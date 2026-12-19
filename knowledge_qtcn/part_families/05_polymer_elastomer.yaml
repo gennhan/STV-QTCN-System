@@ -1,0 +1,73 @@
+family_id: "05_polymer_elastomer"
+name: "Nhựa kỹ thuật (POM, Nylon, PTFE) & Cao su / Phi kim"
+evidence_source: "Mau QTCN 1.dwg (13 chi tiết Cao su H0-68-1NTA của cơ quan) + Pilot 02.02.01 (Bạc nhựa POM, Đệm cao su)"
+applicable_features:
+  - "Nhánh A (Nhựa kỹ thuật POM/Nylon): Bạc lót, con lăn, đệm cách điện — gia công tiện/phay khô hoặc làm mát khí"
+  - "Nhánh B (Cao su tấm / Cao su lưu hóa): Đệm chống trượt, gioăng, giảm chấn — cắt tấm hoặc ép lưu hóa khuôn"
+default_stock:
+  form: "round_bar"
+  diameter_allowance_mm: 3.0   # [KN] Phôi nhựa POM tròn đặc
+  length_allowance_mm: 4.0
+agency_defaults:
+  worker_grade: "5/7"
+  cn_inspection: "100%"
+  kcs_inspection: "100%"
+  workplace: "PX Cơ khí / PX Cao su"
+typical_route:
+  # Nhánh A: Tiện/Phay nhựa kỹ thuật (vd Bạc nhựa POM Pilot 02.02.01)
+  - op_no: 1
+    branch: "polymer_machining"
+    name: "Chuẩn bị phôi nhựa"
+    op_type: "stock_prep"
+    machine: "Máy cưa / Dao cắt"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra thanh/tấm nhựa POM không rỗ khí, nứt tế vi; cắt phôi đúng chiều dài định mức."
+    equipment_defaults: ["Máy cưa", "Thước cặp 1/20"]
+  - op_no: 2
+    branch: "polymer_machining"
+    name: "Tiện khỏa mặt, khoan/tiện lỗ, tiện trụ ngoài và cắt đứt"
+    op_type: "turning"
+    machine: "Máy tiện"
+    sketch_required: true
+    fixture_symbols: ["STV_GA_MAM_CAP_3_CHAU", "STV_GA_LUC_KEP_W", "STV_DAO_TIEN_MAT_DAU", "STV_DAO_MUI_KHOAN", "STV_GA_CHAY_DAO_S"]
+    steps_template:
+      - "Gá kẹp phôi trên mâm cặp 3 chấu với lực kẹp vừa phải tránh biến dạng méo nhựa."
+      - "Dùng dao thép gió/hợp kim mài sắc góc trước dương lớn, tiện khỏa mặt, khoan và tiện tinh lỗ."
+      - "Tiện tinh đường kính ngoài, vát mép và cắt đứt đạt chiều dài bản vẽ (thổi khí làm mát, tránh chảy nhựa)."
+    equipment_defaults: ["Máy tiện", "Mâm cặp 3 chấu", "Dao tiện sắc chuyên nhựa", "Mũi khoan", "Dao cắt đứt", "Thước cặp 1/20"]
+  # Nhánh B: Cắt đệm cao su tấm (vd Đệm cao su 10x10x1,5 Pilot 02.02.01) hoặc ép lưu hóa (theo Mau QTCN 1.dwg)
+  - op_no: 2
+    branch: "rubber_sheet_cutting"
+    name: "Cắt tạo hình đệm cao su tấm"
+    op_type: "other"
+    machine: "Khuôn dập / Dao cắt, thước thép"
+    sketch_required: true
+    steps_template:
+      - "Kiểm tra tấm cao su đúng chủng loại, độ cứng Shore A và chiều dày theo bản vẽ."
+      - "Dập bằng khuôn dập hoặc cắt định hình đúng kích thước bao, mép cắt vuông góc không xơ rách."
+    equipment_defaults: ["Khuôn dập / Dao cắt", "Thước cặp 1/20"]
+  - op_no: 3
+    name: "Làm sạch bavia"
+    op_type: "deburring"
+    machine: "Dao gọt bavia, kéo, súng hơi xịt"
+    sketch_required: false
+    steps_template:
+      - "Gọt sạch ba via, xơ nhựa/cao su và thổi sạch bụi bằng súng hơi."
+    equipment_defaults: ["Dao gọt bavia, kéo, súng hơi xịt"]
+  - op_no: 4
+    name: "Kiểm tra sản phẩm"
+    op_type: "inspection"
+    machine: "Thước cặp"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra 100% kích thước (đo nhẹ tay tránh ép biến dạng nhựa/cao su) và ngoại quan bề mặt."
+    equipment_defaults: ["Thước cặp 1/20", "Dưỡng kiểm tra"]
+  - op_no: 5
+    name: "Bảo quản, nhập kho"
+    op_type: "packing_storage"
+    machine: "Nilong bọc sản phẩm"
+    sketch_required: false
+    steps_template:
+      - "Bọc nilon bảo vệ, tránh ánh nắng trực tiếp và nhiệt độ cao, dán nhãn và nhập kho."
+    equipment_defaults: ["Nilong bọc sản phẩm"]

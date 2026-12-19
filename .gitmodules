@@ -1,0 +1,3 @@
+[submodule ".agents/skills/autocad-stv"]
+	path = .agents/skills/autocad-stv
+	url = https://github.com/gennhan/autocad-stv-skills.git

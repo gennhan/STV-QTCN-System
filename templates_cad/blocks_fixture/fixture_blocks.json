@@ -1,0 +1,179 @@
+{
+  "schema": "stv.fixture_blocks/1.0",
+  "source": "Tich hop tu Mau QTCN 1.dwg (A$C1D102131, DatumFilled45, A$C38334672, A$C40176D40, A$C5F66128C, Mui Khoan, Dao Phay Ngon) va chuan ky hieu do ga TCVN 5909 / GOST 3.1107.",
+  "units": "mm",
+  "convention": {
+    "origin": "Diem tiep xuc [0, 0] voi be mat chi tiet; huong chuan tiep xuc doc truc +Y (xoay bang tham so rotation khi chen vao so do).",
+    "default_layer": "Ky hieu ga dat",
+    "scale_note": "Kich thuoc mac dinh phu hop ve tren so do nguyen cong kho A4 ngang (khung so do 132 x 92 mm)."
+  },
+  "blocks": {
+    "STV_GA_CHOT_TY_CO_DINH": {
+      "description": "Chốt tỳ cố định (tam giác đặc tiếp xúc tại đỉnh [0,0], khử 1 bậc tự do)",
+      "dof_restricted": 1,
+      "source_ref": "TCVN 5909 / DatumFilled45",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[0.0, 0.0], [-2.0, -3.5], [2.0, -3.5]], "closed": true},
+        {"type": "hatch", "layer": "Ky hieu ga dat", "pattern": "SOLID", "boundary": [[[0.0, 0.0], [-2.0, -3.5], [2.0, -3.5]]]},
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [-3.0, -3.5], "end": [3.0, -3.5]}
+      ]
+    },
+    "STV_GA_CHOT_TY_DIEU_CHINH": {
+      "description": "Chốt tỳ điều chỉnh (tam giác rỗng có mũi tên xuyên chéo)",
+      "dof_restricted": 1,
+      "source_ref": "TCVN 5909",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[0.0, 0.0], [-2.0, -3.5], [2.0, -3.5]], "closed": true},
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [-3.0, -3.5], "end": [3.0, -3.5]},
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [-2.5, -4.5], "end": [2.5, -0.5]}
+      ]
+    },
+    "STV_GA_CHOT_TY_TU_LUA": {
+      "description": "Chốt tỳ phụ / tự lựa (tam giác có chốt khớp dưới đáy)",
+      "dof_restricted": 0,
+      "source_ref": "TCVN 5909",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[0.0, 0.0], [-2.0, -3.5], [2.0, -3.5]], "closed": true},
+        {"type": "circle", "layer": "Ky hieu ga dat", "center": [0.0, -4.5], "radius": 1.0},
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [-3.0, -5.5], "end": [3.0, -5.5]}
+      ]
+    },
+    "STV_GA_PHIEN_TY": {
+      "description": "Phiến tỳ phẳng (2 chốt tỳ nối liền, khử 2-3 bậc tự do mặt đáy)",
+      "dof_restricted": 3,
+      "source_ref": "TCVN 5909",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[-6.0, 0.0], [-7.5, -3.0], [-4.5, -3.0]], "closed": true},
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[6.0, 0.0], [4.5, -3.0], [7.5, -3.0]], "closed": true},
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [-8.5, -3.0], "end": [8.5, -3.0]}
+      ]
+    },
+    "STV_GA_KHOI_V": {
+      "description": "Khối V định vị chi tiết trụ (tâm trụ tại [0,0], khử 2 hoặc 4 bậc tự do)",
+      "dof_restricted": 2,
+      "source_ref": "TCVN 5909",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[-5.0, 0.0], [0.0, -5.0], [5.0, 0.0]], "closed": false},
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [-6.0, -5.0], "end": [6.0, -5.0]}
+      ]
+    },
+    "STV_GA_MUI_TAM_CO_DINH": {
+      "description": "Mũi tâm cố định (đỉnh mũi tâm tại [0,0], trục dọc X)",
+      "dof_restricted": 3,
+      "source_ref": "TCVN 5909",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[0.0, 0.0], [-4.5, 2.2], [-4.5, -2.2]], "closed": true},
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [-4.5, 0.0], "end": [-8.0, 0.0]}
+      ]
+    },
+    "STV_GA_MUI_TAM_DI_DONG": {
+      "description": "Mũi tâm quay / di động (ụ động máy tiện, đỉnh tại [0,0])",
+      "dof_restricted": 2,
+      "source_ref": "TCVN 5909",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[0.0, 0.0], [4.5, 2.2], [4.5, -2.2]], "closed": true},
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [4.5, 0.0], "end": [8.5, 0.0]},
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[6.0, 1.0], [8.5, 0.0], [6.0, -1.0]], "closed": false}
+      ]
+    },
+    "STV_GA_MAM_CAP_3_CHAU": {
+      "description": "Chấu mâm cặp 3 chấu tự định tâm (điểm kẹp tại [0,0])",
+      "dof_restricted": 4,
+      "source_ref": "TCVN 5909",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[0.0, 0.0], [-6.0, 0.0], [-6.0, 3.0], [-2.5, 3.0], [-2.5, 1.5], [0.0, 1.5]], "closed": true},
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [-3.0, 6.5], "end": [-3.0, 3.0]},
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[-3.8, 4.3], [-3.0, 3.0], [-2.2, 4.3]], "closed": true}
+      ]
+    },
+    "STV_GA_LUC_KEP_W": {
+      "description": "Ký hiệu lực kẹp W (rút trích từ block A$C1D102131 trong Mau QTCN 1.dwg, mũi tên chỉ xuống [0,0])",
+      "source_ref": "Mau QTCN 1.dwg :: A$C1D102131",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [0.0, 10.0], "end": [0.0, 0.0]},
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[0.0, 0.0], [-1.0, 2.8], [1.0, 2.8]], "closed": true},
+        {"type": "hatch", "layer": "Ky hieu ga dat", "pattern": "SOLID", "boundary": [[[0.0, 0.0], [-1.0, 2.8], [1.0, 2.8]]]},
+        {"type": "text", "layer": "Chu", "point": [1.8, 6.2], "text": "W", "height": 2.8, "align": "trai_giua"}
+      ]
+    },
+    "STV_GA_LUC_KEP_ARROW": {
+      "description": "Mũi tên lực kẹp không chữ (kèm chữ W thẳng đứng riêng khi xoay góc)",
+      "source_ref": "Mau QTCN 1.dwg :: A$C1D102131",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [0.0, 10.0], "end": [0.0, 0.0]},
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[0.0, 0.0], [-1.0, 2.8], [1.0, 2.8]], "closed": true},
+        {"type": "hatch", "layer": "Ky hieu ga dat", "pattern": "SOLID", "boundary": [[[0.0, 0.0], [-1.0, 2.8], [1.0, 2.8]]]}
+      ]
+    },
+    "STV_GA_CHAY_DAO_S": {
+      "description": "Ký hiệu hướng chạy dao S (mũi tên ngang sang trái từ [8,0] tới [0,0])",
+      "source_ref": "Mau QTCN 1.dwg :: PNC mẫu",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "line", "layer": "Ky hieu ga dat", "start": [9.0, 0.0], "end": [0.0, 0.0]},
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[0.0, 0.0], [2.5, 0.8], [2.5, -0.8]], "closed": true},
+        {"type": "hatch", "layer": "Ky hieu ga dat", "pattern": "SOLID", "boundary": [[[0.0, 0.0], [2.5, 0.8], [2.5, -0.8]]]},
+        {"type": "text", "layer": "Chu", "point": [4.5, 2.2], "text": "S", "height": 2.6, "align": "giua"}
+      ]
+    },
+    "STV_GA_QUAY_TRUC_CHINH_N": {
+      "description": "Ký hiệu chiều quay trục chính n (cung tròn có mũi tên quanh tâm [0,0])",
+      "source_ref": "TCVN 5909",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "arc", "layer": "Ky hieu ga dat", "center": [0.0, 0.0], "radius": 4.0, "start_angle": 110.0, "end_angle": 250.0},
+        {"type": "polyline", "layer": "Ky hieu ga dat", "points": [[-1.37, -3.76], [-3.2, -3.2], [-2.5, -4.9]], "closed": true},
+        {"type": "text", "layer": "Chu", "point": [-5.5, 0.0], "text": "n", "height": 2.6, "align": "phai_giua"}
+      ]
+    },
+    "STV_DAO_TIEN_MAT_DAU": {
+      "description": "Dao tiện mặt đầu / tiện ngoài góc 45° (rút trích & chuẩn hóa từ A$C40176D40 trong Mau QTCN 1.dwg)",
+      "source_ref": "Mau QTCN 1.dwg :: A$C40176D40",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Net manh", "points": [[0.0, 0.0], [3.3, 3.1], [16.0, 3.1], [16.0, -0.8], [4.5, -0.8], [2.5, -2.7]], "closed": true}
+      ]
+    },
+    "STV_DAO_TIEN_LO": {
+      "description": "Dao tiện lỗ / xấn rãnh (rút trích & chuẩn hóa từ A$C5F66128C trong Mau QTCN 1.dwg)",
+      "source_ref": "Mau QTCN 1.dwg :: A$C5F66128C",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Net manh", "points": [[0.0, 0.0], [0.2, 1.4], [5.8, 1.4], [5.8, 3.4], [18.0, 3.4], [18.0, 0.0]], "closed": true},
+        {"type": "line", "layer": "Net manh", "start": [2.0, 0.0], "end": [2.0, 1.4]}
+      ]
+    },
+    "STV_DAO_MUI_KHOAN": {
+      "description": "Mũi khoan ruột gà (chuẩn hóa từ block Mũi Khoan trong Mau QTCN 1.dwg, đỉnh tại [0,0])",
+      "source_ref": "Mau QTCN 1.dwg :: Mũi Khoan",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Net manh", "points": [[0.0, 0.0], [2.2, 2.0], [14.0, 2.0], [14.0, -2.0], [2.2, -2.0]], "closed": true},
+        {"type": "line", "layer": "Net manh", "start": [2.2, 2.0], "end": [5.5, -2.0]},
+        {"type": "line", "layer": "Net manh", "start": [6.5, 2.0], "end": [9.8, -2.0]},
+        {"type": "line", "layer": "Duong tam", "start": [-1.5, 0.0], "end": [15.5, 0.0]}
+      ]
+    },
+    "STV_DAO_PHAY_NGON": {
+      "description": "Dao phay ngón (chuẩn hóa từ block Dao Phay Ngón trong Mau QTCN 1.dwg, đáy dao tại [0,0])",
+      "source_ref": "Mau QTCN 1.dwg :: Dao Phay Ngón",
+      "base": [0.0, 0.0],
+      "entities": [
+        {"type": "polyline", "layer": "Net manh", "points": [[-2.0, 0.0], [2.0, 0.0], [2.0, 14.0], [-2.0, 14.0]], "closed": true},
+        {"type": "line", "layer": "Net manh", "start": [-2.0, 2.5], "end": [2.0, 6.0]},
+        {"type": "line", "layer": "Net manh", "start": [-2.0, 6.5], "end": [2.0, 10.0]},
+        {"type": "line", "layer": "Duong tam", "start": [0.0, -1.5], "end": [0.0, 15.5]}
+      ]
+    }
+  }
+}

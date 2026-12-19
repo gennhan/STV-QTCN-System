@@ -1,0 +1,79 @@
+family_id: "02_plate_base_milling"
+name: "Tấm / Đế / Mặt bích / Khối lăng trụ (Phay CNC, Khoan-Taro, Cắt dây)"
+evidence_source: "Mau QTCN 1.dwg + Pilot 02.02.01 (Đế nhôm 26x45x4, 2 rãnh pitch 34)"
+applicable_features:
+  - "Chi tiết dạng tấm phẳng, đế gá, mặt bích, khối hộp có rãnh bậc, lỗ bậc, lỗ ren"
+default_stock:
+  form: "plate_sheet"
+  xy_allowance_mm: 4.0         # [KN] +2 mm mỗi cạnh gia công
+  thickness_allowance_mm: 2.0  # [KN] +1 mm mỗi mặt nếu phay khỏa 2 mặt (0 nếu dùng tấm chuẩn dày)
+agency_defaults:
+  worker_grade: "5/7"
+  cn_inspection: "100%"
+  kcs_inspection: "100%"
+  workplace: "PX Cơ khí"
+typical_route:
+  - op_no: 1
+    name: "Chuẩn bị phôi"
+    op_type: "stock_prep"
+    machine: "Máy cắt phôi / Máy cưa"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra vật liệu tấm (Nhôm 6061 / Thép C45 / SUS304) và chiều dày phôi."
+      - "Cắt phôi theo kích thước L×B×H_phôi, tẩy ba via mép cắt."
+    equipment_defaults: ["Máy cưa / Máy cắt tấm", "Thước cặp 1/20"]
+  - op_no: 2
+    name: "Phay mặt phẳng, phay biên dạng ngoài và rãnh (Gá 1)"
+    op_type: "milling"
+    machine: "Máy phay CNC"
+    sketch_required: true
+    fixture_symbols: ["STV_GA_PHIEN_TY", "STV_GA_CHOT_TY_CO_DINH", "STV_GA_LUC_KEP_W", "STV_DAO_PHAY_NGON", "STV_GA_CHAY_DAO_S"]
+    steps_template:
+      - "Gá kẹp phôi trên ê tô chính xác có cữ định vị (khử 6 bậc tự do), lấy gốc phôi G54."
+      - "Phay mặt phẳng đầu, phay thô và tinh biên dạng bao, phay rãnh/hốc đạt kích thước bản vẽ."
+      - "Khoan mồi, khoan lỗ thông/lỗ bậc, vát miệng lỗ và taro ren (nếu cùng phía gá)."
+    equipment_defaults: ["Máy phay CNC", "Ê tô chính xác", "Dao phay mặt đầu", "Dao phay ngón hợp kim", "Mũi khoan", "Mũi taro", "Thước cặp 1/20"]
+  - op_no: 3
+    name: "Trở mặt phay tinh chiều dày và vát mép mặt đáy (Gá 2)"
+    op_type: "milling"
+    machine: "Máy phay CNC"
+    sketch_required: true
+    condition: "Khi cần khỏa tinh mặt đáy đạt chiều dày hoặc gia công lỗ bậc ngược chiều"
+    fixture_symbols: ["STV_GA_PHIEN_TY", "STV_GA_LUC_KEP_W", "STV_DAO_PHAY_NGON"]
+    steps_template:
+      - "Trở mặt tỳ mặt tinh xuống căn song song trên ê tô, kẹp chặt đủ lực."
+      - "Phay tinh mặt đáy đạt chiều dày tổng và độ song song theo bản vẽ, vát mép cạnh."
+    equipment_defaults: ["Máy phay CNC", "Ê tô chính xác", "Dao phay ngón hợp kim", "Thước cặp 1/20"]
+  - op_no: 4
+    name: "Làm sạch bavia"
+    op_type: "deburring"
+    machine: "Dụng cụ nguội"
+    sketch_required: false
+    steps_template:
+      - "Cạo sạch ba via toàn bộ cạnh biên, rãnh, miệng lỗ; thổi sạch phoi trong lỗ ren."
+    equipment_defaults: ["Dụng cụ nguội", "Dao gọt bavia", "Súng hơi xịt"]
+  - op_no: 5
+    name: "Xử lý bề mặt (Anode / Sơn / Mạ - tùy chọn)"
+    op_type: "surface_treatment"
+    machine: "Bể xử lý bề mặt / Dây chuyền sơn"
+    sketch_required: false
+    condition: "Theo yêu cầu kỹ thuật trên bản vẽ (Anode nhôm, mạ kẽm, sơn tĩnh điện)"
+    steps_template:
+      - "Tẩy dầu, xử lý bề mặt đạt màu sắc và chiều dày lớp phủ theo YCKT."
+    equipment_defaults: ["Thiết bị xử lý bề mặt"]
+  - op_no: 6
+    name: "Kiểm tra sản phẩm"
+    op_type: "inspection"
+    machine: "Thước cặp"
+    sketch_required: false
+    steps_template:
+      - "Kiểm tra 100% kích thước bao, khoảng cách tâm lỗ/rãnh, độ phẳng và ngoại quan."
+    equipment_defaults: ["Thước cặp 1/20", "Dưỡng kiểm ren", "Bàn máp kiểm phẳng"]
+  - op_no: 7
+    name: "Bảo quản, nhập kho"
+    op_type: "packing_storage"
+    machine: "Nilong bọc sản phẩm"
+    sketch_required: false
+    steps_template:
+      - "Bọc nilon chống xước bề mặt, dán tem ký hiệu và nhập kho."
+    equipment_defaults: ["Nilong bọc sản phẩm"]

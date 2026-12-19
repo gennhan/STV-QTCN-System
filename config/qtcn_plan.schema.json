@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stv.local/schemas/qtcn_plan/1.0",
+  "title": "STV QTCN Plan Schema (qtcn_plan/1.0)",
+  "description": "Nguon chan ly duy nhat cho Quy trinh Cong nghe Che tao (PTT + PNC) va Lap rap (PLR) trong STV-QTCN-System.",
+  "type": "object",
+  "required": ["schema", "document_type", "metadata", "part_info", "operations"],
+  "properties": {
+    "schema": {
+      "const": "qtcn_plan/1.0"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": ["manufacture_part", "manufacture_subassembly", "assembly"],
+      "description": "Che tao chi tiet don | Che tao cum han/chi tiet | Lap rap cum/san pham"
+    },
+    "approval_gate_1": {
+      "type": "object",
+      "properties": {
+        "status": {"type": "string", "enum": ["draft", "pending_review", "approved", "rejected"]},
+        "reviewer": {"type": "string"},
+        "reviewed_at": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["don_vi", "bo_phan", "nam"],
+      "properties": {
+        "don_vi": {"type": "string", "default": "Trung tâm Công nghệ"},
+        "bo_phan": {"type": "string", "default": "PCN"},
+        "nam": {"type": "integer", "default": 2026},
+        "ky_hieu_qtcn": {"type": "string", "description": "VD: 19.TB-MP-HLCTĐK.02.02.01.01 QT"},
+        "ky_hieu_sp": {"type": "string", "description": "Ky hieu san pham tong"},
+        "nguoi_ky": {
+          "type": "object",
+          "properties": {
+            "cnnv": {"type": "string"},
+            "an_toan": {"type": "string"},
+            "kiem_tra": {"type": "string"},
+            "cong_nghe": {"type": "string"}
+          }
+        },
+        "include_cover": {"type": "boolean", "default": true},
+        "include_general_rules": {"type": "boolean", "default": true},
+        "source_dossier": {"type": "string"},
+        "source_dxf_1to1": {"type": "string"}
+      }
+    },
+    "part_info": {
+      "type": "object",
+      "required": ["name", "code", "material", "part_family"],
+      "properties": {
+        "name": {"type": "string"},
+        "code": {"type": "string"},
+        "parent_assembly_code": {"type": "string"},
+        "quantity_per_product": {"type": "number", "minimum": 1, "default": 1},
+        "batch_size": {"type": "integer", "minimum": 1, "default": 1},
+        "part_family": {
+          "type": "string",
+          "enum": [
+            "01_shaft_bushing_turning",
+            "02_plate_base_milling",
+            "03_frame_welded_housing",
+            "04_sheet_metal",
+            "05_polymer_elastomer",
+            "06_mechanical_assembly"
+          ]
+        },
+        "material": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": {"type": "string", "description": "VD: Thép C45 TCVN 1766-75, Nhôm 6061 TCVN 5910-1995"},
+            "group": {"type": "string", "enum": ["carbon_steel", "stainless_steel", "aluminum", "copper_brass", "polymer_pom", "elastomer_rubber", "composite_wood", "assembly"]},
+            "evidence_level": {"type": "string", "enum": ["known", "inferred", "unreadable"], "default": "known"}
+          }
+        },
+        "mass_kg": {"type": ["number", "null"]},
+        "bbox_mm": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "stock": {
+          "type": "object",
+          "description": "Thong so phoi tinh boi capp_engine",
+          "properties": {
+            "form": {"type": "string", "enum": ["round_bar", "flat_bar", "plate_sheet", "tube_pipe", "profile_steel", "rubber_compound", "welded_blank", "assembly_kit"]},
+            "dimensions_mm": {"type": "string", "description": "VD: Ø16×55, 30×50×8"},
+            "gross_mass_kg": {"type": ["number", "null"]},
+            "utilization_ratio": {"type": ["number", "null"]},
+            "allowance_note": {"type": "string"},
+            "evidence_level": {"type": "string", "enum": ["known", "inferred"], "default": "inferred"}
+          }
+        },
+        "critical_features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description"],
+            "properties": {
+              "id": {"type": "string"},
+              "description": {"type": "string"},
+              "nominal": {"type": "string"},
+              "tolerance": {"type": "string"},
+              "roughness": {"type": "string"},
+              "gdt": {"type": "string"},
+              "evidence_level": {"type": "string", "enum": ["known", "scaled", "inferred"], "default": "known"}
+            }
+          }
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["op_no", "name", "op_type", "machine", "worker_grade", "steps"],
+        "properties": {
+          "op_no": {"type": "integer", "minimum": 1},
+          "name": {"type": "string"},
+          "op_type": {
+            "type": "string",
+            "enum": ["stock_prep", "turning", "milling", "drilling_tapping", "grinding", "wire_edm", "laser_cutting", "bending", "welding", "heat_treatment", "surface_treatment", "deburring", "assembly", "inspection", "packing_storage", "rubber_molding", "other"]
+          },
+          "form_type": {"type": "string", "enum": ["PNC", "PLR", "PTT_ONLY"], "default": "PNC"},
+          "workplace": {"type": "string", "default": "PX Cơ khí"},
+          "worker_grade": {"type": "string", "default": "5/7"},
+          "scrap_rate_limit": {"type": "string", "default": "0%"},
+          "cn_inspection": {"type": "string", "default": "100%"},
+          "kcs_inspection": {"type": "string", "default": "100%"},
+          "time_norm": {
+            "type": "object",
+            "properties": {
+              "setup_min": {"type": "number", "minimum": 0},
+              "machining_min": {"type": "number", "minimum": 0},
+              "auxiliary_min": {"type": "number", "minimum": 0},
+              "total_hours_per_unit": {"type": "number", "minimum": 0},
+              "display_text": {"type": "string", "description": "VD: 0,5 giờ/sp"},
+              "evidence_level": {"type": "string", "enum": ["known", "inferred"], "default": "inferred"}
+            }
+          },
+          "machine": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "id": {"type": "string"},
+              "name": {"type": "string"},
+              "code": {"type": "string", "default": ""}
+            }
+          },
+          "setup_datum": {
+            "type": "object",
+            "description": "So do dinh vi va kep chat cho sketch_composer",
+            "properties": {
+              "description": {"type": "string"},
+              "dof_restricted": {"type": "integer", "minimum": 0, "maximum": 6},
+              "fixture_name": {"type": "string"},
+              "fixture_symbols": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["block", "target_ref"],
+                  "properties": {
+                    "block": {"type": "string", "description": "Ten block trong fixture_blocks.json"},
+                    "target_ref": {"type": "string", "description": "Mat/canh/tam chuan tiep xuc"},
+                    "rotation_deg": {"type": "number", "default": 0},
+                    "scale": {"type": "number", "default": 1.0}
+                  }
+                }
+              }
+            }
+          },
+          "sketch": {
+            "type": "object",
+            "properties": {
+              "required": {"type": "boolean", "default": true},
+              "source_dxf": {"type": "string"},
+              "view_name": {"type": "string", "default": "front"},
+              "machined_feature_ids": {"type": "array", "items": {"type": "string"}},
+              "op_dimensions": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["step_no", "description"],
+              "properties": {
+                "step_no": {"type": "integer", "minimum": 1},
+                "description": {"type": "string"},
+                "feature_refs": {"type": "array", "items": {"type": "string"}},
+                "allowance_mm": {"type": ["number", "null"]},
+                "cutting_params": {
+                  "type": "object",
+                  "properties": {
+                    "vc_m_min": {"type": ["number", "null"]},
+                    "n_rpm": {"type": ["number", "null"]},
+                    "f_mm_rev_or_min": {"type": ["number", "null"]},
+                    "ap_mm": {"type": ["number", "null"]},
+                    "passes": {"type": ["integer", "null"]},
+                    "tm_min": {"type": ["number", "null"]},
+                    "evidence_level": {"type": "string", "enum": ["known", "inferred"], "default": "inferred"}
+                  }
+                }
+              }
+            }
+          },
+          "tech_requirements": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "safety_requirements": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Bo trong de ke thua 6 dieu an toan mac dinh cua co quan"
+          },
+          "materials_list": {
+            "type": "array",
+            "description": "Bang Nguyen, vat lieu (voi PLR la danh sach chi tiet lap)",
+            "items": {
+              "type": "object",
+              "required": ["ten"],
+              "properties": {
+                "ten": {"type": "string"},
+                "ky_hieu": {"type": "string", "default": ""},
+                "so_luong": {"type": "string", "default": "1"}
+              }
+            }
+          },
+          "equipment_list": {
+            "type": "array",
+            "description": "Bang Thiet bi, trang bi cong nghe (may, do ga, dao cat, dung cu do)",
+            "items": {
+              "type": "object",
+              "required": ["ten"],
+              "properties": {
+                "ten": {"type": "string"},
+                "ky_hieu": {"type": "string", "default": ""},
+                "so_luong": {"type": "string", "default": "1"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "description": "Tong hop dinh muc phoi, thoi gian, so to (capp_engine tu dong tinh)",
+      "properties": {
+        "total_sheets": {"type": "integer"},
+        "total_hours_per_unit": {"type": "number"},
+        "total_mass_gross_kg": {"type": ["number", "null"]},
+        "total_mass_net_kg": {"type": ["number", "null"]}
+      }
+    }
+  }
+}

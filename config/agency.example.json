@@ -1,0 +1,20 @@
+{
+  "schema": "stv.agency_profile/1.0",
+  "_note": "Ban mau cau hinh don vi cho Skill/Plugin QTCN. Sao chep thanh config/agency.local.json va chinh sua 1 lan theo co quan cua ban.",
+  "resolution_mode": "project_or_local",
+  "_resolution_mode_options": [
+    "project_or_local: Uu tien (1) Tham so truc tiep -> (2) Name.txt / agency.local.json trong thu muc du an -> (3) config/agency.local.json -> (4) Khung ten Inventor -> (5) Mac dinh khung_qtcn.json",
+    "inventor_first: Uu tien (1) Tham so truc tiep -> (2) Name.txt trong thu muc du an -> (3) Khung ten Inventor (KTM/iProperties) -> (4) config/agency.local.json -> (5) Mac dinh"
+  ],
+  "bia_don_vi_1": "TRUNG TÂM CÔNG NGHỆ",
+  "bia_don_vi_2": "PHÒNG CÔNG NGHỆ",
+  "o_don_vi": "Trung tâm Công nghệ",
+  "o_bo_phan": "PCN",
+  "nguoi_ky_mac_dinh": {
+    "cnnv": "Trương. Q. Hùng",
+    "an_toan": "Nguyễn.T.Nguyên",
+    "kiem_tra": "Trần.T.H.Anh",
+    "cong_nghe": "Trương K. Nghĩa"
+  },
+  "nam_mac_dinh": "2026"
+}
