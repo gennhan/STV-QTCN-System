@@ -25,4 +25,6 @@ __pycache__/
 .pytest_cache/
 .vscode/
 *.bak
+*.dwl
+*.dwl2
 *.log

@@ -281,9 +281,18 @@ Plugin trọn gói tự động hóa quy trình lập **Quy trình Công nghệ 
 1. Mở `Name.txt` ngay trong thư mục gốc plugin bằng Notepad để sửa dòng `MAC_DINH = ...` hoặc thêm khối `[TEN_DON_VI_MOI]`.
 2. Khi giao việc cho Agent, chỉ cần nhắc: *"Lập QTCN theo hồ sơ `HVKTQS`"* (hoặc đặt 1 file `Name.txt` riêng trong thư mục dự án để ghi đè cục bộ).
 
-## Yêu cầu môi trường máy trạm
-- Conda envs: `qtcn_py` (Python 3.14 — `ezdxf`, `pymupdf`, `pywin32`, `pytest`, `openpyxl`, `shapely`, `pyyaml`), `cad_py` (Inventor COM Read-Only), `agy_py` (CAPP/Excel).
-- Autodesk Inventor 2021+ (Read-Only) & AutoCAD 2027 kèm `STVPlot_V2.5.lsp`.
+## Yêu cầu môi trường & Trạng thái phần mềm CAD
+- **Conda (Miniconda / Anaconda):** 3 env `qtcn_py` (Python 3.14 — `ezdxf`, `pymupdf`, `pywin32`, `pytest`, `openpyxl`, `shapely`, `pyyaml`), `cad_py` (Inventor COM Read-Only), `agy_py` (CAPP/Excel).
+- **Công cụ chạy khuyến nghị:** **Antigravity App** cho vận hành lập QTCN hằng ngày (nhẹ RAM khi chạy cùng Inventor/AutoCAD, quản lý tác vụ nền & ảnh QA trực quan); **Antigravity IDE / VS Code** khi sửa mã nguồn.
+- **Autodesk Inventor 2021+:** **Bắt buộc mở sẵn** file `.idw` nguồn trong bước Quét & Trích xuất (chỉ đọc Read-Only, xong có thể đóng).
+- **AutoCAD 2027 (kèm `STVPlot_V2.5.lsp`):** **Không cần mở sẵn** — plugin tự chạy 1 phiên AutoCAD biệt lập chạy ngầm (`gan_phien_dang_mo: false`), không đụng cửa sổ AutoCAD đang làm việc.
+
+## Quy trình vận hành nhanh 5 bước cho kỹ sư
+1. Mở file `.idw` nguồn trên **Autodesk Inventor** (không cần mở AutoCAD).
+2. Mở **Antigravity App** → chọn hoặc tạo thư mục dự án mới.
+3. Nhắn Agent: *"Quét bộ bản vẽ Inventor đang mở, phân cấp 3 tầng (bỏ mạch PCB) và lập bảng Cổng duyệt #1."*
+4. Rà soát vật liệu/phôi/công đoạn sơn trong `GATE1_REVIEW.md` / `.xlsx` → chốt kèm tên hồ sơ trong `Name.txt` (VD: *"Chốt Cổng #1, xuất QTCN theo hồ sơ `TTCN`"*).
+5. Plugin tự xuất đủ 6 phần chuẩn V6 (`BIA [0]` → `BVCN [01]` → `QDC [02]` → `SDQT [03]` → `PTT [04]` → `PNC/PLR [05..N]`) thành **DWG + PDF A4 (`STVPlot V2.5`) + Excel định mức + SHA-256** và trả ảnh QA PNG để nghiệm thu **Cổng #2**.
 
 ## Cập nhật lại Plugin từ mã nguồn dự án
 ```powershell

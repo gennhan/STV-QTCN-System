@@ -30,7 +30,10 @@
    - [Giai đoạn 3 — Biên dịch Spec V6 & Chạy lô AutoCAD 2027 + STVPlot V2.5](#giai-đoạn-3--biên-dịch-spec-v6--chạy-lô-autocad-2027--stvplot-v25)
    - [Giai đoạn 4 — Nghiệm thu trực quan Cổng duyệt #2](#giai-đoạn-4--nghiệm-thu-trực-quan-cổng-duyệt-2)
    - [Giai đoạn 5 — Đóng gói phát hành & SHA-256](#giai-đoạn-5--đóng-gói-phát-hành--sha-256)
-7. [Đóng gói & Cài đặt Antigravity Plugin (`stv-qtcn`)](#7-đóng-gói--cài-đặt-antigravity-plugin-stv-qtcn)
+7. [Đóng gói, Cài đặt & Quy trình vận hành Antigravity Plugin (`stv-qtcn`)](#7-đóng-gói-cài-đặt--quy-trình-vận-hành-antigravity-plugin-stv-qtcn)
+   - [7.1. Đóng gói & Cài đặt trên máy mới](#71-đóng-gói--cài-đặt-trên-máy-mới)
+   - [7.2. Chọn công cụ (App / IDE / VS Code) & Điều kiện mở phần mềm CAD](#72-chọn-công-cụ-app--ide--vs-code--điều-kiện-mở-phần-mềm-cad)
+   - [7.3. Quy trình vận hành nhanh 5 bước cho kỹ sư](#73-quy-trình-vận-hành-nhanh-5-bước-cho-kỹ-sư)
 8. [Kiểm thử & Nghiệm thu](#8-kiểm-thử--nghiệm-thu)
 9. [Quy ước đặt Tag & Phát hành phiên bản (Git Tags)](#9-quy-ước-đặt-tag--phát-hành-phiên-bản-git-tags)
 10. [Tài liệu tham chiếu](#10-tài-liệu-tham-chiếu)
@@ -278,16 +281,52 @@ conda run -n agy_py --no-capture-output python -X utf8 scripts/build_final_proje
 
 ---
 
-## 7. Đóng gói & Cài đặt Antigravity Plugin (`stv-qtcn`)
+## 7. Đóng gói, Cài đặt & Quy trình vận hành Antigravity Plugin (`stv-qtcn`)
 
-Hệ thống hỗ trợ đóng gói trọn bộ thành **Antigravity Plugin độc lập** (`stv-qtcn`, ~5,2 MB, kèm sẵn companion skill `autocad-stv` và file `Name.txt`) để dùng từ **mọi thư mục dự án khác trên máy**:
+Hệ thống hỗ trợ đóng gói trọn bộ thành **Antigravity Plugin độc lập** (`stv-qtcn`, ~5,2 MB, kèm sẵn companion skill `autocad-stv`, bộ quy tắc `rules/AGENTS.md` và file `Name.txt`) để vận hành từ **mọi thư mục dự án khác trên máy**.
 
+### 7.1. Đóng gói & Cài đặt trên máy mới
+
+**Trên máy phát triển (đóng gói & cập nhật plugin cục bộ):**
 ```powershell
 # Đóng gói vào dist/stv-qtcn-plugin/ và tự động cài vào %USERPROFILE%\.gemini\config\plugins\stv-qtcn\
 conda run -n qtcn_py --no-capture-output python scripts/build_qtcn_plugin.py
 ```
-- Khi chạy lại để cập nhật phiên bản mới, công cụ **tự động bảo toàn** các file cấu hình người dùng đã chỉnh (`Name.txt`, `agency.local.json`, `site.local.json`).
-- Để chia sẻ cho máy trạm khác: nén thư mục `dist/stv-qtcn-plugin/` và giải nén vào `%USERPROFILE%\.gemini\config\plugins\stv-qtcn\`.
+*(Khi chạy lại để cập nhật phiên bản mới, công cụ **tự động bảo toàn** các file cấu hình người dùng đã chỉnh: `Name.txt`, `agency.local.json`, `site.local.json`.)*
+
+**Khi cài đặt sang máy trạm mới:**
+1. Cài **Miniconda** (gọn nhẹ ~100 MB, không cần Anaconda Full) và tạo 3 môi trường Conda `qtcn_py`, `cad_py`, `agy_py` theo [Mục 5.3](#53-thiết-lập-môi-trường-anaconda).
+2. Chép thư mục `dist/stv-qtcn-plugin/` vào `%USERPROFILE%\.gemini\config\plugins\stv-qtcn\`.
+3. Chỉnh 2 file cấu hình cục bộ theo máy mới:
+   - Đường dẫn `STVPlot_V2.5.lsp` trong `skills/autocad-stv/config/site.local.json` (giữ `"gan_phien_dang_mo": false`).
+   - Tên đơn vị / bộ phận trong `Name.txt` đặt ngay tại thư mục gốc plugin.
+
+### 7.2. Chọn công cụ (App / IDE / VS Code) & Điều kiện mở phần mềm CAD
+
+Cả 3 bề mặt đều đọc chung 1 thư mục plugin toàn cục `%USERPROFILE%\.gemini\config\plugins\stv-qtcn\`:
+
+| Bề mặt Antigravity | Mức khuyến nghị | Mục đích phù hợp nhất |
+|---|---|---|
+| **Antigravity App** *(Khuyến nghị số 1)* | ⭐⭐⭐⭐⭐ | **Vận hành lập QTCN hằng ngày:** nhẹ RAM khi chạy song song Inventor + AutoCAD; theo dõi `Background Tasks`, xem ảnh QA PNG, kéo-thả ảnh lỗi CAD trực tiếp; hỗ trợ đủ mọi loại tài khoản (cá nhân, Workspace, Team, PAYG). |
+| **Antigravity IDE** | ⭐⭐⭐⭐ | **Chỉnh sửa mã nguồn / YAML công nghệ:** soạn thảo code, xem diff trực tiếp trong repo `STV-QTCN-System` (chỉ hỗ trợ tài khoản Google cá nhân). |
+| **VS Code Extension** | ⭐⭐⭐ | Phù hợp nếu đã quen làm việc cố định trong VS Code sẵn có. |
+
+**Trạng thái phần mềm CAD trước khi chạy Plugin:**
+
+| Phần mềm | Có cần mở sẵn? | Cơ chế hoạt động |
+|---|---|---|
+| **Autodesk Inventor** | **CÓ — Bắt buộc mở sẵn file `.idw` nguồn** *(ở bước Quét & Trích xuất)* | Kết nối COM ở chế độ **chỉ đọc (Read-Only)**, tuyệt đối không Save/thay đổi file nguồn. Sau khi xong pha `extract` có thể đóng Inventor. |
+| **AutoCAD** | **KHÔNG cần mở sẵn** *(đang mở vẽ việc khác vẫn giữ bình thường)* | Plugin tự mở **1 phiên AutoCAD biệt lập chạy ngầm**, tự vẽ DWG, kiểm tra `inspect_dwg`, in PDF A4 bằng `STVPlot V2.5` rồi tự đóng sạch — không ảnh hưởng cửa sổ AutoCAD của người dùng. |
+
+### 7.3. Quy trình vận hành nhanh 5 bước cho kỹ sư
+
+1. **Chuẩn bị (30 giây):** Mở file bản vẽ `.idw` nguồn trên **Autodesk Inventor** (không cần mở AutoCAD). Nếu thêm đơn vị mới thì dán thêm khối `[TEN_DON_VI]` vào `Name.txt` bằng Notepad; nếu dùng hồ sơ có sẵn (`TTCN`, `HVKTQS`, `Z111`) thì không cần mở file.
+2. **Mở Antigravity App:** Chọn hoặc tạo mới thư mục dự án đầu ra (VD: `D:\DuAn_2027\SanPham_A\`).
+3. **Bước 1 — Quét & Lập Cổng duyệt #1:** Nhắn trực tiếp bằng tiếng Việt trong khung chat:
+   > *"Quét bộ bản vẽ Inventor đang mở, phân cấp 3 tầng (bỏ mạch PCB) và lập kế hoạch Cổng duyệt #1 cho Wave 1."*
+4. **Bước 2 — Kỹ sư duyệt Cổng #1:** Rà soát nhanh bảng `GATE1_REVIEW.md` / `.xlsx` (vật liệu, phôi, bỏ sơn đồng & phi kim, thứ tự nguyên công) rồi chốt kèm tên hồ sơ đơn vị:
+   > *"Chốt Cổng #1, vật liệu Nhôm 6061, chạy xuất toàn bộ QTCN theo hồ sơ `TTCN`."*
+5. **Bước 3 — Tự động xuất hồ sơ V6 & Duyệt Cổng #2:** Plugin tự dựng đủ **6 phần chuẩn V6** (`BIA [0]` → `BVCN [01]` → `QDC [02]` → `SDQT [03]` → `PTT [04]` → `PNC/PLR [05..N]`, ghép khít `297 mm`, `DIMEXO = 0` gióng sát cạnh thật), tự chạy AutoCAD ngầm xuất **DWG + PDF A4 (`STVPlot V2.5`) + Excel định mức + SHA-256** và trả ảnh QA PNG để kỹ sư duyệt **Cổng #2** trước khi bàn giao.
 
 ---
 
